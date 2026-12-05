@@ -30,4 +30,16 @@ public class ReservaServiceTest {
         String resultado = service.validarFechaReserva(fecha);
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
+
+    @Test
+    public void validarDatosRequeridos() {
+        ReservaService service = new ReservaService();
+        String resultado = service.validarDatosRequeridos(
+                "",
+                "Juan",
+                LocalDate.now().plusDays(1)
+        );
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
+
 }

@@ -28,4 +28,10 @@ public class ReservaService {
         return "Fecha válida";
     }
 
+    public String validarDatosRequeridos( String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        return null;
+    }
+
+
+
 }
