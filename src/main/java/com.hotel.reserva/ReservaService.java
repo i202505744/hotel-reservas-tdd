@@ -39,7 +39,28 @@ public class ReservaService {
         return "Datos completos";
     }
 
-    public String registrarReserva( String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
-        return null;
+    public String registrarReserva(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        String campos = validarDatosRequeridos( numeroHabitacion, nombreCliente, fechaReserva);
+
+        if (!campos.equals("Datos completos")) {
+            return campos;
+        }
+        String habitacion = validarHabitacion(numeroHabitacion);
+
+        if (!habitacion.equals("Habitación válida")) {
+            return habitacion;
+        }
+        String nombre = validarNombreCliente(nombreCliente);
+
+        if (!nombre.equals("Nombre válido")) {
+            return nombre;
+        }
+        String fecha = validarFechaReserva(fechaReserva);
+
+        if (!fecha.equals("Fecha válida")) {
+            return fecha;
+        }
+
+        return "El registro ha sido exitoso";
     }
 }
