@@ -4,6 +4,12 @@ import java.time.LocalDate;
 
 public class ReservaService {
 
+    private ReservaRepository reservaRepository;
+
+    public ReservaService(ReservaRepository reservaRepository) {
+        this.reservaRepository = reservaRepository;
+    }
+
     public String validarHabitacion(String numeroHabitacion) {
         if (!numeroHabitacion.matches("[123][0-9]{2}")) {
             return "Ingrese una habitación valida";
@@ -60,6 +66,8 @@ public class ReservaService {
         if (!fecha.equals("Fecha válida")) {
             return fecha;
         }
+
+        reservaRepository.guardar(numeroHabitacion, nombreCliente, fechaReserva);
 
         return "El registro ha sido exitoso";
     }
