@@ -9,4 +9,8 @@ public class ReservaService {
 
         return "Habitación válida";
     }
+
+    public String validarNombreCliente(String nombreCliente) {
+        return null;
+    }
 }

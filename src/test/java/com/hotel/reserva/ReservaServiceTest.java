@@ -11,4 +11,14 @@ public class ReservaServiceTest {
         String resultado = service.validarHabitacion("400");
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    public void validarNombreClienteInvalido() {
+        ReservaService service = new ReservaService();
+        String resultado = service.validarNombreCliente("Ana");
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                resultado
+        );
+    }
 }
