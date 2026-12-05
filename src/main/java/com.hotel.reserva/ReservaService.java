@@ -1,5 +1,7 @@
 package com.hotel.reserva;
 
+import java.time.LocalDate;
+
 public class ReservaService {
 
     public String validarHabitacion(String numeroHabitacion) {
@@ -18,5 +20,8 @@ public class ReservaService {
         return "Nombre válido";
     }
 
+    public String validarFechaReserva(LocalDate fechaReserva) {
+        return null;
+    }
 
 }

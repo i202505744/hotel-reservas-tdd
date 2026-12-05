@@ -2,6 +2,7 @@ package com.hotel.reserva;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.time.LocalDate;
 
 public class ReservaServiceTest {
 
@@ -20,5 +21,13 @@ public class ReservaServiceTest {
                 "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
                 resultado
         );
+    }
+
+    @Test
+    public void validarFechaReservaInvalida() {
+        ReservaService service = new ReservaService();
+        LocalDate fecha = LocalDate.now().minusDays(1);
+        String resultado = service.validarFechaReserva(fecha);
+        assertEquals("Debe ingresar una fecha valida", resultado);
     }
 }
