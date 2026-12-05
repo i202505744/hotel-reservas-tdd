@@ -21,7 +21,11 @@ public class ReservaService {
     }
 
     public String validarFechaReserva(LocalDate fechaReserva) {
-        return null;
+        if (!fechaReserva.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+
+        return "Fecha válida";
     }
 
 }
