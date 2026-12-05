@@ -11,6 +11,12 @@ public class ReservaService {
     }
 
     public String validarNombreCliente(String nombreCliente) {
-        return null;
+        String nombre = nombreCliente.replaceAll("[^\\p{L}]", "");
+        if (nombre.length() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+        return "Nombre válido";
     }
+
+
 }
