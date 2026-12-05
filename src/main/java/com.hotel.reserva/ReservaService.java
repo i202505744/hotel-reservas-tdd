@@ -29,9 +29,15 @@ public class ReservaService {
     }
 
     public String validarDatosRequeridos( String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
-        return null;
-    }
+        if (numeroHabitacion == null || numeroHabitacion.trim().isEmpty()
+                || nombreCliente == null || nombreCliente.trim().isEmpty()
+                || fechaReserva == null) {
 
+            return "Debe ingresar los datos requeridos";
+        }
+
+        return "Datos completos";
+    }
 
 
 }
