@@ -39,5 +39,7 @@ public class ReservaService {
         return "Datos completos";
     }
 
-
+    public String registrarReserva( String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        return null;
+    }
 }

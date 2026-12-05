@@ -42,5 +42,14 @@ public class ReservaServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
 
-
+    @Test
+    public void registrarReservaExitosa() {
+        ReservaService service = new ReservaService();
+        String resultado = service.registrarReserva(
+                "205",
+                "Juan Perez",
+                LocalDate.now().plusDays(1)
+        );
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
 }
